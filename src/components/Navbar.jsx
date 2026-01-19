@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { FiMenu, FiX, FiUser, FiCode, FiFileText, FiHome } from 'react-icons/fi';
+import resume from "../assets/resume_personal.pdf";
+
 import '../styles/Navbar.css';
 
 const Navbar = () => {
@@ -22,7 +24,7 @@ const Navbar = () => {
     { title: 'Home', path: '/', icon: <FiHome /> },
     { title: 'About', path: '/about', icon: <FiUser /> },
     { title: 'Projects', path: '/projects', icon: <FiCode /> },
-    { title: 'Resume', path: '/resume', icon: <FiFileText /> },
+    // { title: 'Resume', path: '/resume_personal.pdf', icon: <FiFileText /> },
   ];
 
   return (
@@ -40,6 +42,17 @@ const Navbar = () => {
             </li>
           ))}
           <li>
+            <a
+              href={resume}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="nav-link"
+            >
+              <FiFileText /> Resume
+            </a>
+          </li>
+          <li>
+
             <a
               href="https://github.com/yuvarajBalasubramani"
               target="_blank"

@@ -48,7 +48,7 @@ const Home = () => {
                     <img
                         src={developerImg}
                         alt="home pic"
-                        className="img-fluid"
+                        className="hero-avatar"
                     />
                 </motion.div>
             </div>
