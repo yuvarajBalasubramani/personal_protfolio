@@ -1,0 +1,151 @@
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--header-height);
+    z-index: 1000;
+    transition: all 0.3s ease;
+    background: transparent;
+}
+
+.navbar.scrolled {
+    background: rgba(13, 13, 26, 0.85);
+    /* Dark space blue transparency */
+    backdrop-filter: blur(15px);
+    box-shadow: var(--shadow-sm);
+}
+
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent-primary);
+    letter-spacing: 1px;
+}
+
+/* Desktop Links */
+.nav-links.desktop {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nav-links.desktop a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--text-main);
+    position: relative;
+}
+
+.nav-links.desktop .nav-icon {
+    margin-bottom: -2px;
+}
+
+.nav-links.desktop a:hover,
+.nav-links.desktop a.active {
+    color: var(--accent-primary);
+}
+
+.nav-links.desktop a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: var(--accent-primary);
+    transition: width 0.3s ease;
+}
+
+.nav-links.desktop a:hover::after,
+.nav-links.desktop a.active::after {
+    width: 100%;
+}
+
+/* GitHub Button */
+.btn-github {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--accent-primary);
+    color: var(--accent-primary) !important;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.btn-github::after {
+    display: none;
+    /* No underline for button */
+}
+
+.btn-github:hover {
+    background: rgba(155, 89, 182, 0.1);
+    box-shadow: 0 0 10px var(--accent-glow);
+}
+
+/* Mobile Menu */
+.menu-icon {
+    display: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: var(--text-main);
+}
+
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: rgba(13, 13, 26, 0.98);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: translateY(-100%);
+    transition: transform 0.4s ease;
+    z-index: 999;
+}
+
+.mobile-menu.open {
+    transform: translateY(0);
+}
+
+.mobile-menu ul {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    text-align: center;
+}
+
+.mobile-menu a {
+    font-size: 1.5rem;
+    color: var(--text-main);
+    padding: 1rem;
+    display: block;
+}
+
+.mobile-menu a:hover {
+    color: var(--accent-primary);
+}
+
+@media (max-width: 768px) {
+    .nav-links.desktop {
+        display: none;
+    }
+
+    .menu-icon {
+        display: block;
+        z-index: 1001;
+        /* Above mobile menu */
+    }
+}

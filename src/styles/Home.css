@@ -1,0 +1,143 @@
+.home-section {
+    position: relative;
+    z-index: 1;
+    background-image: var(--bg-color);
+    /* Fallback */
+    padding-top: calc(var(--header-height) + 30px);
+    min-height: 100vh;
+}
+
+.home-content {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    /* Text wider than image */
+    align-items: center;
+    gap: 2rem;
+    padding-bottom: 3rem;
+}
+
+.greeting {
+    font-size: 2.4rem !important;
+    color: var(--text-main);
+    margin-bottom: 15px;
+}
+
+.wave {
+    animation-name: wave-animation;
+    animation-duration: 2.1s;
+    animation-iteration-count: infinite;
+    transform-origin: 70% 70%;
+    display: inline-block;
+}
+
+@keyframes wave-animation {
+    0% {
+        transform: rotate(0.0deg)
+    }
+
+    10% {
+        transform: rotate(14.0deg)
+    }
+
+    20% {
+        transform: rotate(-8.0deg)
+    }
+
+    30% {
+        transform: rotate(14.0deg)
+    }
+
+    40% {
+        transform: rotate(-4.0deg)
+    }
+
+    50% {
+        transform: rotate(10.0deg)
+    }
+
+    60% {
+        transform: rotate(0.0deg)
+    }
+
+    100% {
+        transform: rotate(0.0deg)
+    }
+}
+
+.heading-name {
+    font-size: 3.5rem !important;
+    margin-bottom: 10px;
+}
+
+.main-name {
+    color: var(--accent-primary);
+}
+
+.Typewriter__wrapper {
+    font-size: 2.2em !important;
+    color: var(--accent-primary);
+    font-weight: 600;
+}
+
+.Typewriter__cursor {
+    font-size: 2.4em !important;
+    color: var(--accent-primary);
+}
+
+/* Styles for the Profile Avatar in Hero */
+.hero-avatar {
+    max-width: 350px;
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 50%;
+    /* Circular */
+    border: 4px solid var(--accent-primary);
+    box-shadow: 0 0 40px rgba(159, 37, 207, 0.5);
+    /* Strong glow */
+    transition: transform 0.4s ease, box-shadow 4s ease;
+    margin: 0 auto;
+    display: block;
+}
+
+.hero-avatar:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 0 60px rgba(155, 89, 182, 0.8);
+    border-color: #fff;
+}
+
+/* Keep img-fluid for legacy/other uses if needed */
+.img-fluid {
+    max-width: 100%;
+    height: auto;
+}
+
+@media (max-width: 768px) {
+    .home-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 2rem;
+    }
+
+    .home-header {
+        order: 2;
+    }
+
+    .home-img {
+        order: 1;
+        margin-bottom: 2rem;
+    }
+
+    .heading-name {
+        font-size: 2.5rem !important;
+    }
+
+    .Typewriter__wrapper {
+        font-size: 1.5em !important;
+    }
+
+    .hero-avatar {
+        max-width: 280px;
+        height: 280px;
+    }
+}
