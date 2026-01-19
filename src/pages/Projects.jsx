@@ -22,7 +22,7 @@ const Projects = () => {
             title: "Portfolio 2.0",
             description: "A complete redesign of my personal portfolio using modern web technologies and minimalist principles.",
             tech: ["React", "Components", "Responsive"],
-            github: "https://github.com/yuvarajBalasubramani",
+            github: "https://github.com/yuvarajBalasubramani/personal_protfolio",
             live: "https://vercel.com"
         },
         {
